@@ -99,16 +99,57 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
   );
 }
 
+// Ícones da seção "Como pensamos", redesenhados em vetor a partir da folha do
+// Gemini (estrela com fotograma, três rolos, rolo com fita, fotograma com lupa).
 export function Ornament({ kind }: { kind: "estrela" | "nos" | "moldura" | "rolo" }) {
-  const common = { width: 40, height: 40, viewBox: "0 0 40 40", fill: "none", stroke: "currentColor", strokeWidth: 1.2, "aria-hidden": true } as const;
+  const common = { width: 44, height: 44, viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+  const reel = (cx: number, cy: number, r: number, holes: number, hr: number) => (
+    <g key={`${cx}-${cy}`}>
+      <circle cx={cx} cy={cy} r={r} />
+      <circle cx={cx} cy={cy} r={r - 1.2} strokeWidth={0.6} strokeDasharray="0.6 1.1" />
+      <circle cx={cx} cy={cy} r={hr * 0.7} />
+      {Array.from({ length: holes }, (_, i) => {
+        const a = (i / holes) * Math.PI * 2 - Math.PI / 2;
+        return <circle key={i} cx={cx + Math.cos(a) * r * 0.55} cy={cy + Math.sin(a) * r * 0.55} r={hr} />;
+      })}
+    </g>
+  );
   switch (kind) {
     case "estrela":
-      return <svg {...common}><path d="M20 2 L22 18 L38 20 L22 22 L20 38 L18 22 L2 20 L18 18 Z" /></svg>;
+      return (
+        <svg {...common}>
+          <path d="M24 3 C24.8 16 27 21.2 45 24 C27 26.8 24.8 32 24 45 C23.2 32 21 26.8 3 24 C21 21.2 23.2 16 24 3 Z" />
+          <rect x="21" y="21" width="6" height="6" />
+          <rect x="22.4" y="22.4" width="3.2" height="3.2" strokeWidth={0.6} />
+          <path d="M11 11 L14 14 M37 11 L34 14 M11 37 L14 34 M37 37 L34 34 M16 7.5 L17.2 10.5 M32 7.5 L30.8 10.5 M7.5 16 L10.5 17.2 M40.5 16 L37.5 17.2 M7.5 32 L10.5 30.8 M40.5 32 L37.5 30.8 M16 40.5 L17.2 37.5 M32 40.5 L30.8 37.5" strokeWidth={0.8} />
+        </svg>
+      );
     case "nos":
-      return <svg {...common}><circle cx="15" cy="15" r="9" /><circle cx="25" cy="15" r="9" /><circle cx="15" cy="25" r="9" /><circle cx="25" cy="25" r="9" /></svg>;
-    case "moldura":
-      return <svg {...common}><rect x="9" y="4" width="22" height="32" /><path d="M5 4v32M35 4v32" strokeDasharray="2 3" /></svg>;
+      return <svg {...common}>{reel(24, 15, 10.5, 5, 2)}{reel(16.5, 30, 10.5, 5, 2)}{reel(31.5, 30, 10.5, 5, 2)}</svg>;
     case "rolo":
-      return <svg {...common}><circle cx="20" cy="20" r="16" /><circle cx="20" cy="20" r="3" />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={20 + 9 * Math.cos((a * Math.PI) / 180)} cy={20 + 9 * Math.sin((a * Math.PI) / 180)} r="3.5" />)}</svg>;
+      return (
+        <svg {...common}>
+          {reel(15, 26, 12, 7, 2.3)}
+          <path d="M20 37.2 C27 39 30 31 35 28.5 S43 25 46.5 17" />
+          <path d="M18.5 33.4 C25 34.8 28 27.5 33 25 S41 21.5 43.5 14" />
+          <path d="M22.5 37.3 L21.8 33.9 M27 35.2 L25.8 32 M31.2 31.2 L29.6 28.4 M35.6 28.1 L33.6 25.4 M40 25.6 L37.8 23 M43.6 22 L41.6 19.2" strokeWidth={0.7} />
+        </svg>
+      );
+    case "moldura":
+      return (
+        <svg {...common}>
+          <rect x="5" y="7" width="27" height="31" rx="1" />
+          <rect x="10.5" y="11" width="16" height="23" rx="1.2" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <g key={i} strokeWidth={0.7}>
+              <rect x="6.6" y={9.4 + i * 4.6} width="2.4" height="2.6" rx="0.5" />
+              <rect x="28" y={9.4 + i * 4.6} width="2.4" height="2.6" rx="0.5" />
+            </g>
+          ))}
+          <circle cx="33" cy="31" r="7.5" fill="currentColor" fillOpacity={0.1} />
+          <circle cx="33" cy="31" r="5.8" strokeWidth={0.6} />
+          <path d="M38.4 36.4 L44.5 42.5" strokeWidth={2.4} />
+        </svg>
+      );
   }
 }

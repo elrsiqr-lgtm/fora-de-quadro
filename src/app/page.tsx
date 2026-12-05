@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Still } from "@/components/Still";
 import { imageFor } from "@/lib/images";
 import { NatureBadge, Ornament, SectionTitle, TrailCard } from "@/components/ui";
+import { Reel } from "@/components/Reel";
 import { ContinueExploring } from "@/components/ContinueExploring";
 import { categories, hrefOf, nameOf, relations, trails } from "@/lib/content";
 
@@ -27,7 +28,7 @@ export default function Home() {
         </div>
         <aside className="hero-quote">
           <blockquote>“Um atlas para navegar pelas múltiplas possibilidades do cinema.”</blockquote>
-          <span className="hero-quote-mark"><Ornament kind="rolo" /></span>
+          <Reel />
         </aside>
       </section>
 
@@ -74,9 +75,9 @@ export default function Home() {
             <h2 id="manifesto"><em>Explorar o cinema é descobrir tudo o que existe além do filme.</em></h2>
           </div>
           <ul className="principles">
-            <li><Ornament kind="estrela" /><strong>Curadoria antes de volume.</strong> Poucas trilhas, bem construídas.</li>
-            <li><Ornament kind="nos" /><strong>Contexto antes de recomendação.</strong> Por que uma obra importa e com o que ela conversa.</li>
-            <li><Ornament kind="moldura" /><strong>Conexões verificáveis.</strong> Separamos fato, leitura curatorial e sugestão.</li>
+            <li><Ornament kind="estrela" /><strong>Curadoria antes de volume.</strong>{" "}Poucas trilhas, bem construídas.</li>
+            <li><Ornament kind="nos" /><strong>Contexto antes de recomendação.</strong>{" "}Por que uma obra importa e com o que ela conversa.</li>
+            <li><Ornament kind="moldura" /><strong>Conexões verificáveis.</strong>{" "}Separamos fato, leitura curatorial e sugestão.</li>
           </ul>
         </div>
       </section>

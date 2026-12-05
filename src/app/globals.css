@@ -154,9 +154,14 @@ button, input, select { font: inherit; color: inherit; }
 .hero-side .still { height: 100%; aspect-ratio: auto !important; }
 .hero-quote { position: relative; background: var(--papel); color: var(--carvao); padding: 48px 34px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .hero-quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.9rem; line-height: 1.2; }
-.hero-quote-mark { align-self: flex-end; color: var(--terracota); }
-.hero-quote-mark svg { width: 72px; height: 72px; }
-.hero-quote::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid var(--terracota); opacity: 0.6; }
+.hero-quote { min-height: 420px; }
+.hero-quote blockquote { position: relative; z-index: 1; }
+.hero-quote::after { content: ""; position: absolute; right: -47px; bottom: -47px; width: 340px; height: 340px; border-radius: 50%; border: 1px solid var(--terracota); opacity: 0.6; pointer-events: none; }
+.reel { position: absolute; right: 28px; bottom: 28px; width: 190px; height: 190px; perspective: 700px; --tilt-x: 0deg; --tilt-y: 0deg; }
+.reel-tilt { width: 100%; height: 100%; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d; transition: transform 0.35s ease-out; filter: drop-shadow(0 10px 14px rgba(23, 24, 23, 0.18)); }
+.reel-spin { width: 100%; height: 100%; animation: reel-spin 48s linear infinite; }
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .reel-spin { animation: none; } .reel-tilt { transform: none; } }
 
 /* ---------- Home: busca, categorias, manifesto ---------- */
 .search-band { text-align: center; }
@@ -364,7 +369,9 @@ button, input, select { font: inherit; color: inherit; }
   .hero-copy { padding: 40px 22px; }
   .hero-quote { padding: 28px 22px; }
   .hero-quote blockquote { font-size: 1.5rem; }
-  .hero-quote-mark svg { width: 48px; height: 48px; }
+  .hero-quote { min-height: 300px; }
+  .reel { width: 140px; height: 140px; right: 20px; bottom: 20px; }
+  .hero-quote::after { width: 240px; height: 240px; right: -30px; bottom: -30px; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-5, .grid-6 { grid-template-columns: repeat(3, 1fr); }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }

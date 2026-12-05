@@ -10,7 +10,7 @@ export default function BibliotecaPage() {
       <header className="page-head">
         <Kicker>Minha biblioteca</Kicker>
         <h1>Seu percurso até aqui</h1>
-        <p className="lede">Trilhas salvas, progresso, filmes assistidos e favoritos. Nesta versão, tudo fica guardado só neste navegador: sem cadastro e sem coleta de dados.</p>
+        <p className="lede">Trilhas salvas, progresso, filmes assistidos e favoritos. Por enquanto, tudo fica guardado neste navegador, sem cadastro e sem coleta de dados.</p>
       </header>
       <LibraryView />
     </div>

@@ -104,7 +104,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ slug: s
           <div className="grid-3">{t.related.map((r) => trailBySlug[r]).filter(Boolean).map((r) => <TrailCard key={r.slug} trail={r} />)}</div>
         </section>
 
-        <p className="editorial mono small muted">Curadoria: {t.editorial.author} · Revisado em {new Date(t.editorial.reviewed + "T12:00:00").toLocaleDateString("pt-BR")} · Diretores: {Array.from(new Set(t.stages.flatMap((s) => s.films).map((f) => directorNames(filmBySlug[f])))).join(", ")}</p>
+        <p className="editorial mono small muted">Curadoria: {t.editorial.author} · Capa: ilustração criada para o Fora de Quadro · Revisado em {new Date(t.editorial.reviewed + "T12:00:00").toLocaleDateString("pt-BR")} · Diretores: {Array.from(new Set(t.stages.flatMap((s) => s.films).map((f) => directorNames(filmBySlug[f])))).join(", ")}</p>
       </div>
     </article>
   );

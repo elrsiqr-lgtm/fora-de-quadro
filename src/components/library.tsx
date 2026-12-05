@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-// Biblioteca pessoal (UserTrail / UserFilm do PRD). Na Fase 1 fica no
+// Biblioteca pessoal (UserTrail / UserFilm do PRD). Por enquanto fica no
 // localStorage do navegador: sem conta, sem coleta de dados, e o progresso
 // continua lá no próximo acesso pelo mesmo aparelho.
 

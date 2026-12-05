@@ -1,7 +1,7 @@
 import type { Motif, Tone, Visual } from "@/data/types";
 
-// Composições gráficas que fazem o papel dos stills enquanto o acervo de
-// imagens licenciadas não existe (PRD §11, direitos autorais). Cada filme e
+// Mostra a imagem (src) quando existe; senão, uma composição gráfica em SVG
+// (PRD §11, direitos autorais). Cada filme e
 // trilha tem um tom da paleta e um motivo inspirado nos "elementos gráficos"
 // do moodboard. A textura de película vem do filtro global #grain.
 
