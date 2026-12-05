@@ -87,6 +87,7 @@ export interface Stage {
   observe: string[];
   reflect: string[];
   resources: string[]; // slugs de Resource
+  next?: string; // ponte editorial para a etapa seguinte (o "próximo passo" do PRD)
 }
 
 export interface Trail {

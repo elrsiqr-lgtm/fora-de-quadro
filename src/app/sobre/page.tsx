@@ -27,7 +27,7 @@ export default function SobrePage() {
         <p>Os cartazes dos filmes vêm do <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Quando um cartaz não está disponível, a ficha mostra uma composição gráfica própria.</p>
         <p>Para o resto, preferimos links e metadados a reproduzir conteúdo protegido.</p>
         <h2>O que vem depois</h2>
-        <p><strong>Já no ar:</strong> 8 trilhas nas seis categorias, 26 fichas de filmes, conexões comentadas, busca e biblioteca pessoal.</p>
+        <p><strong>Já no ar:</strong> 8 trilhas nas seis categorias, 34 fichas de filmes, conexões comentadas, busca e biblioteca pessoal.</p>
         <p><strong>Ainda na Fase 1:</strong> mais trilhas, uma área editorial para cadastrar e revisar conteúdo e contas para levar sua biblioteca a qualquer aparelho.</p>
         <p><strong>Fase 2:</strong> exploração assistida por IA, trilhas personalizadas e mapa visual de conexões.</p>
         <p><Link href="/explorar" className="btn btn-primary">Começar a explorar →</Link></p>

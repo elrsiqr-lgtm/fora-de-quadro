@@ -12,7 +12,7 @@ export const resources: Resource[] = [
   { slug: "2001-clarke", title: "2001: Uma odisseia no espaço", author: "Arthur C. Clarke", year: 1968, kind: "Romance", note: "Escrito em paralelo ao filme, explica o que Kubrick prefere deixar em silêncio." },
   { slug: "notes-on-film-noir", title: "Notes on Film Noir", author: "Paul Schrader", year: 1972, kind: "Ensaio", note: "Ensaio curto e influente que organiza as origens e os períodos do noir, incluindo a herança alemã." },
   { slug: "panorama-noir", title: "Panorama du film noir américain", author: "Raymond Borde e Étienne Chaumeton", year: 1955, kind: "Livro", note: "Primeiro livro dedicado ao noir, escrito por críticos franceses." },
-  { slug: "indenizacao-dupla", title: "Pacto de sangue (Double Indemnity)", author: "James M. Cain", year: 1943, kind: "Romance", note: "A novela policial adaptada por Wilder e Raymond Chandler." },
+  { slug: "indenizacao-dupla", title: "Double Indemnity", author: "James M. Cain", year: 1943, kind: "Romance", note: "A novela de Cain, publicada em folhetim em 1936 e em livro em 1943, que Wilder e Raymond Chandler adaptaram em Pacto de Sangue." },
   { slug: "no-matagal", title: "Dentro do bosque e Rashomon", author: "Ryūnosuke Akutagawa", year: 1922, kind: "Conto", note: "Os dois contos que Kurosawa combinou: um dá o enredo, o outro dá o portão e o título." },
   { slug: "raising-kane", title: "Raising Kane", author: "Pauline Kael", year: 1971, kind: "Ensaio", note: "Ensaio polêmico sobre a autoria do roteiro de Cidadão Kane." },
   { slug: "memento-mori", title: "Memento Mori", author: "Jonathan Nolan", year: 2001, kind: "Conto", note: "O conto do irmão do diretor que deu origem a Amnésia." },
@@ -23,6 +23,17 @@ export const resources: Resource[] = [
   { slug: "red-alert", title: "Red Alert", author: "Peter George", year: 1958, kind: "Romance", note: "O thriller sério que Kubrick transformou em sátira em Dr. Fantástico." },
   { slug: "manchurian-novel", title: "The Manchurian Candidate", author: "Richard Condon", year: 1959, kind: "Romance", note: "O romance de paranoia política que originou o filme de Frankenheimer." },
   { slug: "body-snatchers-novel", title: "The Body Snatchers", author: "Jack Finney", year: 1955, kind: "Romance", note: "O romance por trás de Vampiros de Almas, publicado em folhetim e depois em livro." },
+  { slug: "espaco-para-sonhar", title: "Espaço para sonhar", author: "David Lynch e Kristine McKenna", year: 2018, kind: "Livro", note: "Biografia e memória intercaladas: capítulos de McKenna, com depoimentos, seguidos das lembranças de Lynch sobre os mesmos anos." },
+  { slug: "treves-elephant-man", title: "The Elephant Man and Other Reminiscences", author: "Frederick Treves", year: 1923, kind: "Livro", note: "As memórias do cirurgião que acolheu Joseph Merrick, uma das fontes do roteiro." },
+  { slug: "aurora", title: "Aurora", author: "F. W. Murnau", year: 1927, kind: "Filme", note: "O primeiro filme de Murnau em Hollywood, para a Fox, leva a câmera móvel de A Última Gargalhada a um melodrama sobre um casal no campo e na cidade." },
+  { slug: "la-chienne", title: "La Chienne", author: "Jean Renoir", year: 1931, kind: "Filme", note: "A primeira versão da história de Almas Perversas. Ver as duas lado a lado mostra o que Hollywood e a censura mudaram." },
+  { slug: "price-of-salt", title: "Carol (The Price of Salt)", author: "Patricia Highsmith", year: 1952, kind: "Romance", note: "Publicado sob o pseudônimo Claire Morgan e republicado como Carol em 1990. Raro romance da época com final que não pune suas amantes." },
+  { slug: "hiroshima-duras", title: "Hiroshima mon amour", author: "Marguerite Duras", year: 1960, kind: "Livro", note: "O roteiro de Duras, publicado com suas notas e as cenas que Resnais não filmou." },
+  { slug: "bande-a-part", title: "Bande à part", author: "Jean-Luc Godard", year: 1964, kind: "Filme", note: "Godard de novo às voltas com o filme policial americano. Deu nome à produtora de Tarantino e uma cena de dança a Pulp Fiction." },
+  { slug: "hugo-cabret", title: "A Invenção de Hugo Cabret", author: "Martin Scorsese", year: 2011, kind: "Filme", note: "Ficção sobre a redescoberta de Méliès no fim da vida, com a reconstituição das filmagens de Viagem à Lua." },
+  { slug: "necronomicon-giger", title: "Necronomicon", author: "H. R. Giger", year: 1977, kind: "Livro", note: "O livro de pinturas que Dan O'Bannon mostrou a Ridley Scott e que levou Giger a desenhar a criatura de Alien." },
+  { slug: "farewell-to-the-master", title: "Farewell to the Master", author: "Harry Bates", year: 1940, kind: "Conto", note: "O conto de ficção científica que originou O Dia em que a Terra Parou, com uma reviravolta final que o filme não usa." },
+  { slug: "fail-safe-novel", title: "Fail-Safe", author: "Eugene Burdick e Harvey Wheeler", year: 1962, kind: "Romance", note: "O best-seller sobre um erro técnico que leva à guerra nuclear, adaptado por Lumet." },
 ];
 
 export const resourceBySlug = Object.fromEntries(resources.map((r) => [r.slug, r]));

@@ -274,6 +274,8 @@ button, input, select { font: inherit; color: inherit; }
 .stage-grid { display: grid; grid-template-columns: 1fr 320px; gap: 60px; }
 .stage-main > section { margin-bottom: 48px; }
 .stage-films { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: start; }
+.stage-films.multi { grid-template-columns: repeat(2, 220px); }
+.stage-films.multi .why { grid-column: 1 / -1; }
 .why { border-top: 1px solid var(--terracota); padding-top: 16px; }
 .why p:not(.kicker) { font-size: 1.1rem; }
 .observe { list-style: none; padding: 0; margin: 0; counter-reset: obs; }
@@ -287,6 +289,8 @@ button, input, select { font: inherit; color: inherit; }
 .stage-nav a { display: grid; gap: 4px; text-decoration: none; padding: 16px 0; }
 .stage-nav a span:last-child { font-family: var(--serif); font-size: 1.4rem; }
 .stage-nav-next { text-align: right; }
+.stage-bridge { margin-top: 56px; max-width: 46rem; border-left: 2px solid var(--ocre); padding: 4px 0 4px 20px; }
+.stage-bridge p:not(.kicker) { font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; margin: 0; }
 
 /* ---------- Ficha de filme ---------- */
 .film-top { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
@@ -400,6 +404,7 @@ button, input, select { font: inherit; color: inherit; }
   .filters select { min-width: 0; width: 100%; }
   .stage-films { grid-template-columns: 1fr; }
   .stage-films .film-card { max-width: 200px; }
+  .stage-films.multi { grid-template-columns: 1fr 1fr; }
   .stage-head, .cat-head { grid-template-columns: 1fr; gap: 8px; }
   .stage-num .accent { font-size: 3rem; display: inline; }
   .cat-big-num { font-size: 3rem; }
