@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Still } from "@/components/Still";
+import { imageFor } from "@/lib/images";
 import { FilmActions } from "@/components/library";
 import { Breadcrumbs, RelationList, SectionTitle } from "@/components/ui";
 import { conceptBySlug, filmBySlug, films, personBySlug, trailsWithFilm } from "@/lib/content";
@@ -24,7 +25,7 @@ export default async function FilmePage({ params }: { params: Promise<{ slug: st
     <article className="wrap page film">
       <Breadcrumbs items={[{ href: "/filmes", label: "Filmes" }, { label: f.title }]} />
       <div className="film-top">
-        <Still visual={f.visual} ratio="3/4" className="film-poster" label={`Composição gráfica para ${f.title}`} />
+        <Still visual={f.visual} src={imageFor("filmes", f.slug)} eager ratio="2/3" className="film-poster" label={`Cartaz de ${f.title}`} />
         <div className="film-head">
           <p className="kicker">Ficha de filme</p>
           <h1>{f.title}</h1>
@@ -73,7 +74,7 @@ export default async function FilmePage({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
       )}
-      <p className="editorial mono small muted">Imagens: composições gráficas do Fora de Quadro, no lugar de stills até a licença do acervo. Dados conferidos pela equipe editorial.</p>
+      <p className="editorial mono small muted">{imageFor("filmes", f.slug) ? "Cartaz: TMDB." : "Arte: composição gráfica do Fora de Quadro."} Dados conferidos pela equipe editorial.</p>
     </article>
   );
 }

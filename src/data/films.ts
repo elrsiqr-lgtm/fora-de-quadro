@@ -4,7 +4,7 @@ import type { Film } from "./types";
 export const films: Film[] = [
   // David Lynch
   {
-    slug: "eraserhead", title: "Eraserhead", originalTitle: "Eraserhead", year: 1977,
+    slug: "eraserhead", title: "Eraserhead", originalTitle: "Eraserhead", year: 1977, tmdb: 985,
     directors: ["david-lynch"], countries: ["Estados Unidos"], runtime: 89,
     synopsis: "Henry Spencer vive num quarto escuro de uma paisagem industrial. Quando a namorada dá à luz uma criatura frágil e estranha, a vida doméstica vira pesadelo.",
     context: "Filmado ao longo de cerca de cinco anos com recursos do American Film Institute e dinheiro de amigos, virou fenômeno das sessões da meia-noite e definiu a reputação de Lynch.",
@@ -12,7 +12,7 @@ export const films: Film[] = [
     themes: ["sonho", "surrealismo"], visual: { tone: "carvao", motif: "espiral" },
   },
   {
-    slug: "veludo-azul", title: "Veludo Azul", originalTitle: "Blue Velvet", year: 1986,
+    slug: "veludo-azul", title: "Veludo Azul", originalTitle: "Blue Velvet", year: 1986, tmdb: 793,
     directors: ["david-lynch"], countries: ["Estados Unidos"], runtime: 120,
     synopsis: "Um jovem encontra uma orelha humana num terreno baldio de sua cidade natal e, ao investigar, descobre um submundo de violência por trás das cercas brancas.",
     context: "Depois do fracasso de Duna (1984), Lynch recebeu controle criativo em troca de um orçamento menor. O resultado redefiniu sua carreira.",
@@ -20,7 +20,7 @@ export const films: Film[] = [
     themes: ["duplo", "sonho"], visual: { tone: "terracota", motif: "cortina" },
   },
   {
-    slug: "estrada-perdida", title: "A Estrada Perdida", originalTitle: "Lost Highway", year: 1997,
+    slug: "estrada-perdida", title: "A Estrada Perdida", originalTitle: "Lost Highway", year: 1997, tmdb: 638,
     directors: ["david-lynch"], countries: ["Estados Unidos", "França"], runtime: 134,
     synopsis: "Um saxofonista recebe fitas de vídeo que mostram o interior de sua casa. Pouco depois, sua vida se rompe, e o filme continua com outro homem no seu lugar.",
     context: "Escrito com Barry Gifford, autor de Coração Selvagem. Lynch o descreveu como um filme noir do século XXI.",
@@ -28,7 +28,7 @@ export const films: Film[] = [
     themes: ["duplo", "narrativa-nao-linear", "film-noir"], visual: { tone: "carvao", motif: "estrada" },
   },
   {
-    slug: "cidade-dos-sonhos", title: "Cidade dos Sonhos", originalTitle: "Mulholland Drive", year: 2001,
+    slug: "cidade-dos-sonhos", title: "Cidade dos Sonhos", originalTitle: "Mulholland Drive", year: 2001, tmdb: 1018,
     directors: ["david-lynch"], countries: ["Estados Unidos", "França"], runtime: 147,
     synopsis: "Uma aspirante a atriz chega a Los Angeles e encontra uma mulher sem memória após um acidente na Mulholland Drive. Juntas, tentam descobrir quem ela é.",
     context: "Nasceu como piloto de série recusado pela TV. Com financiamento francês, Lynch filmou um novo final e transformou o material em longa.",
@@ -37,7 +37,7 @@ export const films: Film[] = [
   },
   // Expressionismo
   {
-    slug: "caligari", title: "O Gabinete do Dr. Caligari", originalTitle: "Das Cabinet des Dr. Caligari", year: 1920,
+    slug: "caligari", title: "O Gabinete do Dr. Caligari", originalTitle: "Das Cabinet des Dr. Caligari", year: 1920, tmdb: 234,
     directors: ["robert-wiene"], countries: ["Alemanha"], runtime: 77,
     synopsis: "Numa feira de vila, o Dr. Caligari exibe um sonâmbulo que prevê o futuro. Logo começam assassinatos misteriosos.",
     context: "Produzido na Alemanha do pós-guerra, com roteiro de Carl Mayer e Hans Janowitz. Tornou-se o símbolo internacional do cinema expressionista.",
@@ -45,7 +45,7 @@ export const films: Film[] = [
     themes: ["expressionismo-alemao", "claro-escuro", "republica-de-weimar"], visual: { tone: "ocre", motif: "janela" },
   },
   {
-    slug: "nosferatu", title: "Nosferatu", originalTitle: "Nosferatu, eine Symphonie des Grauens", year: 1922,
+    slug: "nosferatu", title: "Nosferatu", originalTitle: "Nosferatu, eine Symphonie des Grauens", year: 1922, tmdb: 653,
     directors: ["f-w-murnau"], countries: ["Alemanha"], runtime: 94,
     synopsis: "Um agente imobiliário viaja aos Cárpatos para vender uma casa ao Conde Orlok, e traz a morte de volta para sua cidade.",
     context: "Adaptação não autorizada de Drácula. A viúva de Bram Stoker processou a produtora e a Justiça mandou destruir as cópias, mas algumas sobreviveram.",
@@ -53,7 +53,7 @@ export const films: Film[] = [
     themes: ["expressionismo-alemao", "claro-escuro"], visual: { tone: "carvao", motif: "silhueta" },
   },
   {
-    slug: "metropolis", title: "Metrópolis", originalTitle: "Metropolis", year: 1927,
+    slug: "metropolis", title: "Metrópolis", originalTitle: "Metropolis", year: 1927, tmdb: 19,
     directors: ["fritz-lang"], countries: ["Alemanha"], runtime: 148,
     synopsis: "Numa cidade futurista dividida entre a elite no alto e os operários no subsolo, o filho do patrão se apaixona por uma líder dos trabalhadores.",
     context: "Uma das produções mais caras da época na Alemanha. Foi cortado após a estreia; em 2008, uma cópia quase completa foi achada em Buenos Aires.",
@@ -61,7 +61,7 @@ export const films: Film[] = [
     themes: ["expressionismo-alemao", "ficcao-cientifica", "controle-social"], visual: { tone: "ocre", motif: "cidade" },
   },
   {
-    slug: "m-vampiro", title: "M, o Vampiro de Dusseldorf", originalTitle: "M", year: 1931,
+    slug: "m-vampiro", title: "M, o Vampiro de Dusseldorf", originalTitle: "M", year: 1931, tmdb: 832,
     directors: ["fritz-lang"], countries: ["Alemanha"], runtime: 117,
     synopsis: "Uma cidade é aterrorizada por um assassino de crianças. Polícia e submundo do crime passam a caçá-lo, cada um a seu modo.",
     context: "Primeiro filme sonoro de Lang, feito no fim da República de Weimar, quando a sociedade alemã se radicalizava.",
@@ -69,7 +69,7 @@ export const films: Film[] = [
     themes: ["expressionismo-alemao", "claro-escuro", "film-noir", "republica-de-weimar"], visual: { tone: "carvao", motif: "silhueta" },
   },
   {
-    slug: "pacto-de-sangue", title: "Pacto de Sangue", originalTitle: "Double Indemnity", year: 1944,
+    slug: "pacto-de-sangue", title: "Pacto de Sangue", originalTitle: "Double Indemnity", year: 1944, tmdb: 996,
     directors: ["billy-wilder"], countries: ["Estados Unidos"], runtime: 107,
     synopsis: "Um vendedor de seguros se envolve com uma mulher casada e os dois planejam a morte do marido para receber a indenização em dobro.",
     context: "Roteiro de Wilder e Raymond Chandler a partir de James M. Cain. Desafiou o código de censura de Hollywood ao centrar a história num crime bem planejado.",
@@ -78,7 +78,7 @@ export const films: Film[] = [
   },
   // Espaço
   {
-    slug: "viagem-a-lua", title: "Viagem à Lua", originalTitle: "Le Voyage dans la Lune", year: 1902,
+    slug: "viagem-a-lua", title: "Viagem à Lua", originalTitle: "Le Voyage dans la Lune", year: 1902, tmdb: 775,
     directors: ["georges-melies"], countries: ["França"], runtime: 14,
     synopsis: "Astrônomos disparam um projétil até a Lua, encontram seus habitantes e voltam para casa como heróis.",
     context: "Um dos filmes mais conhecidos dos primeiros anos do cinema, inspirado livremente em Júlio Verne e H. G. Wells.",
@@ -86,7 +86,7 @@ export const films: Film[] = [
     themes: ["ficcao-cientifica"], visual: { tone: "papel", motif: "estrelas" },
   },
   {
-    slug: "2001", title: "2001: Uma Odisseia no Espaço", originalTitle: "2001: A Space Odyssey", year: 1968,
+    slug: "2001", title: "2001: Uma Odisseia no Espaço", originalTitle: "2001: A Space Odyssey", year: 1968, tmdb: 62,
     directors: ["stanley-kubrick"], countries: ["Reino Unido", "Estados Unidos"], runtime: 149,
     synopsis: "Da pré-história ao futuro, misteriosos monólitos acompanham saltos da evolução humana, até uma missão a Júpiter controlada pelo computador HAL 9000.",
     context: "Desenvolvido com Arthur C. Clarke, lançado um ano antes da chegada do homem à Lua.",
@@ -94,7 +94,7 @@ export const films: Film[] = [
     themes: ["ficcao-cientifica", "solidao"], visual: { tone: "carvao", motif: "olho" },
   },
   {
-    slug: "solaris", title: "Solaris", originalTitle: "Solyaris", year: 1972,
+    slug: "solaris", title: "Solaris", originalTitle: "Solyaris", year: 1972, tmdb: 593,
     directors: ["andrei-tarkovsky"], countries: ["União Soviética"], runtime: 167,
     synopsis: "Um psicólogo vai a uma estação que orbita um planeta-oceano e encontra ali a esposa morta anos antes.",
     context: "Adaptação do romance de Stanisław Lem, feita em plena corrida espacial. Lem se incomodou com o peso que Tarkovsky deu à Terra e à culpa.",
@@ -102,7 +102,7 @@ export const films: Film[] = [
     themes: ["ficcao-cientifica", "memoria", "solidao"], visual: { tone: "ocre", motif: "rosto" },
   },
   {
-    slug: "alien", title: "Alien, o Oitavo Passageiro", originalTitle: "Alien", year: 1979,
+    slug: "alien", title: "Alien, o Oitavo Passageiro", originalTitle: "Alien", year: 1979, tmdb: 348,
     directors: ["ridley-scott"], countries: ["Reino Unido", "Estados Unidos"], runtime: 117,
     synopsis: "A tripulação de um cargueiro espacial atende a um sinal de socorro e leva a bordo algo que não deveria.",
     context: "O roteiro de Dan O'Bannon combinava terror e ficção científica. As criaturas e cenários partiram de obras do artista suíço H. R. Giger.",
@@ -110,7 +110,7 @@ export const films: Film[] = [
     themes: ["ficcao-cientifica", "solidao"], visual: { tone: "carvao", motif: "silhueta" },
   },
   {
-    slug: "gravidade", title: "Gravidade", originalTitle: "Gravity", year: 2013,
+    slug: "gravidade", title: "Gravidade", originalTitle: "Gravity", year: 2013, tmdb: 49047,
     directors: ["alfonso-cuaron"], countries: ["Reino Unido", "Estados Unidos"], runtime: 91,
     synopsis: "Detritos atingem uma missão em órbita e uma engenheira fica à deriva, tentando voltar à Terra.",
     context: "Exigiu novas técnicas de captura e iluminação. A fotografia de Emmanuel Lubezki recebeu o Oscar.",
@@ -119,7 +119,7 @@ export const films: Film[] = [
   },
   // Amor
   {
-    slug: "desencanto", title: "Desencanto", originalTitle: "Brief Encounter", year: 1945,
+    slug: "desencanto", title: "Desencanto", originalTitle: "Brief Encounter", year: 1945, tmdb: 851,
     directors: ["david-lean"], countries: ["Reino Unido"], runtime: 86,
     synopsis: "Numa estação de trem, uma dona de casa conhece um médico. Os encontros semanais viram um amor que nenhum dos dois se permite viver.",
     context: "Baseado na peça Still Life, de Noël Coward, filmado logo após a Segunda Guerra.",
@@ -127,7 +127,7 @@ export const films: Film[] = [
     themes: ["amor-contido"], visual: { tone: "carvao", motif: "janela" },
   },
   {
-    slug: "amor-a-flor-da-pele", title: "Amor à Flor da Pele", originalTitle: "Fa yeung nin wah", year: 2000,
+    slug: "amor-a-flor-da-pele", title: "Amor à Flor da Pele", originalTitle: "Fa yeung nin wah", year: 2000, tmdb: 843,
     directors: ["wong-kar-wai"], countries: ["Hong Kong"], runtime: 98,
     synopsis: "Hong Kong, 1962. Dois vizinhos descobrem que seus cônjuges têm um caso e passam a se encontrar, decididos a não serem como eles.",
     context: "Filmado ao longo de mais de um ano, com roteiro reescrito durante as filmagens. Fotografia de Christopher Doyle e Mark Lee Ping-bin.",
@@ -135,7 +135,7 @@ export const films: Film[] = [
     themes: ["amor-contido", "memoria"], visual: { tone: "terracota", motif: "rosto" },
   },
   {
-    slug: "antes-do-amanhecer", title: "Antes do Amanhecer", originalTitle: "Before Sunrise", year: 1995,
+    slug: "antes-do-amanhecer", title: "Antes do Amanhecer", originalTitle: "Before Sunrise", year: 1995, tmdb: 76,
     directors: ["richard-linklater"], countries: ["Estados Unidos", "Áustria"], runtime: 101,
     synopsis: "Um americano e uma francesa se conhecem num trem e decidem passar uma única noite caminhando por Viena.",
     context: "Primeiro filme de uma trilogia que acompanhou os mesmos personagens e atores ao longo de 18 anos.",
@@ -144,7 +144,7 @@ export const films: Film[] = [
   },
   // Nouvelle Vague
   {
-    slug: "os-incompreendidos", title: "Os Incompreendidos", originalTitle: "Les Quatre Cents Coups", year: 1959,
+    slug: "os-incompreendidos", title: "Os Incompreendidos", originalTitle: "Les Quatre Cents Coups", year: 1959, tmdb: 147,
     directors: ["francois-truffaut"], countries: ["França"], runtime: 99,
     synopsis: "Antoine Doinel, um garoto de Paris, foge da escola, da família e das regras até ser mandado a um reformatório.",
     context: "Primeiro longa de Truffaut, premiado como melhor direção em Cannes em 1959. Com ele, a Nouvelle Vague ganhou o mundo.",
@@ -152,7 +152,7 @@ export const films: Film[] = [
     themes: ["nouvelle-vague"], visual: { tone: "papel", motif: "estrada" },
   },
   {
-    slug: "acossado", title: "Acossado", originalTitle: "À bout de souffle", year: 1960,
+    slug: "acossado", title: "Acossado", originalTitle: "À bout de souffle", year: 1960, tmdb: 269,
     directors: ["jean-luc-godard"], countries: ["França"], runtime: 90,
     synopsis: "Um pequeno ladrão mata um policial e se esconde em Paris com uma estudante americana que vende jornais.",
     context: "Argumento original de François Truffaut, consultoria de Claude Chabrol. Filmado rápido, com pouco dinheiro e muita liberdade.",
@@ -160,7 +160,7 @@ export const films: Film[] = [
     themes: ["nouvelle-vague", "film-noir"], visual: { tone: "carvao", motif: "rosto" },
   },
   {
-    slug: "cleo-das-5-as-7", title: "Cléo das 5 às 7", originalTitle: "Cléo de 5 à 7", year: 1962,
+    slug: "cleo-das-5-as-7", title: "Cléo das 5 às 7", originalTitle: "Cléo de 5 à 7", year: 1962, tmdb: 499,
     directors: ["agnes-varda"], countries: ["França", "Itália"], runtime: 90,
     synopsis: "Uma cantora espera o resultado de um exame médico e atravessa Paris por quase duas horas, entre o medo e a descoberta de si.",
     context: "Varda já havia feito La Pointe Courte (1955), considerado precursor da Nouvelle Vague.",
@@ -169,7 +169,7 @@ export const films: Film[] = [
   },
   // Não lineares
   {
-    slug: "cidadao-kane", title: "Cidadão Kane", originalTitle: "Citizen Kane", year: 1941,
+    slug: "cidadao-kane", title: "Cidadão Kane", originalTitle: "Citizen Kane", year: 1941, tmdb: 15,
     directors: ["orson-welles"], countries: ["Estados Unidos"], runtime: 119,
     synopsis: "Um jornalista tenta decifrar a última palavra de um magnata da imprensa ouvindo quem conviveu com ele.",
     context: "Inspirado em figuras como William Randolph Hearst, que tentou impedir o lançamento. Roteiro de Welles e Herman J. Mankiewicz.",
@@ -177,7 +177,7 @@ export const films: Film[] = [
     themes: ["narrativa-nao-linear", "memoria"], visual: { tone: "carvao", motif: "janela" },
   },
   {
-    slug: "rashomon", title: "Rashomon", originalTitle: "Rashōmon", year: 1950,
+    slug: "rashomon", title: "Rashomon", originalTitle: "Rashōmon", year: 1950, tmdb: 548,
     directors: ["akira-kurosawa"], countries: ["Japão"], runtime: 88,
     synopsis: "Sob um portão em ruínas, três homens comentam um crime na floresta, narrado de formas contraditórias por cada envolvido.",
     context: "O Leão de Ouro em Veneza (1951) apresentou o cinema japonês ao Ocidente.",
@@ -185,7 +185,7 @@ export const films: Film[] = [
     themes: ["narrativa-nao-linear", "memoria"], visual: { tone: "ocre", motif: "silhueta" },
   },
   {
-    slug: "amnesia", title: "Amnésia", originalTitle: "Memento", year: 2000,
+    slug: "amnesia", title: "Amnésia", originalTitle: "Memento", year: 2000, tmdb: 77,
     directors: ["christopher-nolan"], countries: ["Estados Unidos"], runtime: 113,
     synopsis: "Um homem incapaz de formar novas memórias busca o assassino da esposa guiado por fotos, anotações e tatuagens.",
     context: "Adaptado do conto Memento Mori, de Jonathan Nolan, irmão do diretor.",
@@ -194,7 +194,7 @@ export const films: Film[] = [
   },
   // Guerra Fria
   {
-    slug: "vampiros-de-almas", title: "Vampiros de Almas", originalTitle: "Invasion of the Body Snatchers", year: 1956,
+    slug: "vampiros-de-almas", title: "Vampiros de Almas", originalTitle: "Invasion of the Body Snatchers", year: 1956, tmdb: 11549,
     directors: ["don-siegel"], countries: ["Estados Unidos"], runtime: 80,
     synopsis: "Num vilarejo californiano, moradores passam a dizer que seus parentes não são mais eles mesmos.",
     context: "Produção barata de estúdio, lançada no auge da paranoia anticomunista e logo após o macarthismo.",
@@ -202,7 +202,7 @@ export const films: Film[] = [
     themes: ["guerra-fria", "controle-social", "duplo", "ficcao-cientifica"], visual: { tone: "ocre", motif: "rosto" },
   },
   {
-    slug: "sob-o-dominio-do-mal", title: "Sob o Domínio do Mal", originalTitle: "The Manchurian Candidate", year: 1962,
+    slug: "sob-o-dominio-do-mal", title: "Sob o Domínio do Mal", originalTitle: "The Manchurian Candidate", year: 1962, tmdb: 982,
     directors: ["john-frankenheimer"], countries: ["Estados Unidos"], runtime: 126,
     synopsis: "Um veterano da Guerra da Coreia é atormentado por pesadelos e descobre que seu pelotão sofreu lavagem cerebral.",
     context: "Estreou nos Estados Unidos em outubro de 1962, no mesmo mês da Crise dos Mísseis de Cuba.",
@@ -210,7 +210,7 @@ export const films: Film[] = [
     themes: ["guerra-fria", "controle-social"], visual: { tone: "carvao", motif: "olho" },
   },
   {
-    slug: "dr-fantastico", title: "Dr. Fantástico", originalTitle: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb", year: 1964,
+    slug: "dr-fantastico", title: "Dr. Fantástico", originalTitle: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb", year: 1964, tmdb: 935,
     directors: ["stanley-kubrick"], countries: ["Reino Unido", "Estados Unidos"], runtime: 95,
     synopsis: "Um general paranoico ordena um ataque nuclear contra a União Soviética, e ninguém consegue detê-lo.",
     context: "Kubrick começou adaptando um thriller sério (Red Alert) e concluiu que o tema só podia ser tratado como comédia de pesadelo.",

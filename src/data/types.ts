@@ -68,6 +68,7 @@ export interface Film {
   title: string;
   originalTitle: string;
   year: number;
+  tmdb?: number; // id no TMDB, conferido pelo ano na hora de baixar o cartaz
   directors: string[]; // slugs de Person
   countries: string[];
   runtime?: number; // minutos
