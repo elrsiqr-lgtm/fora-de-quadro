@@ -1,6 +1,7 @@
 import Form from "next/form";
 import Link from "next/link";
 import { Still } from "@/components/Still";
+import { imageFor } from "@/lib/images";
 import { NatureBadge, Ornament, SectionTitle, TrailCard } from "@/components/ui";
 import { ContinueExploring } from "@/components/ContinueExploring";
 import { categories, hrefOf, nameOf, relations, trails } from "@/lib/content";
@@ -13,7 +14,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-main">
-          <Still visual={{ tone: "ocre", motif: "estrada" }} className="hero-bg" ratio="auto" label="Estrada entre montanhas, em tons de sépia" />
+          <Still visual={{ tone: "ocre", motif: "estrada" }} src={imageFor("home", "hero")} eager className="hero-bg" ratio="auto" label="Carro antigo numa estrada entre montanhas ao entardecer" />
           <div className="hero-copy">
             <h1 id="hero-title">O cinema é maior<br />do que a tela.</h1>
             <p>Explore histórias, movimentos, ideias e conexões que transformam um filme em uma porta para outros universos.</p>
@@ -21,8 +22,8 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-side" aria-hidden="true">
-          <Still visual={{ tone: "terracota", motif: "silhueta" }} />
-          <Still visual={{ tone: "carvao", motif: "cidade" }} />
+          <Still visual={{ tone: "terracota", motif: "silhueta" }} src={imageFor("home", "lateral-1")} />
+          <Still visual={{ tone: "carvao", motif: "cidade" }} src={imageFor("home", "lateral-2")} />
         </div>
         <aside className="hero-quote">
           <blockquote>“Um atlas para navegar pelas múltiplas possibilidades do cinema.”</blockquote>

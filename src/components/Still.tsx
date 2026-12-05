@@ -135,8 +135,16 @@ function MotifShape({ motif, fg, line }: { motif: Motif; fg: string; line: strin
   }
 }
 
-export function Still({ visual, label, className = "", ratio = "4/3" }: { visual: Visual; label?: string; className?: string; ratio?: string }) {
+export function Still({ visual, label, className = "", ratio = "4/3", src, eager = false }: { visual: Visual; label?: string; className?: string; ratio?: string; src?: string; eager?: boolean }) {
   const c = palette[visual.tone];
+  if (src) {
+    return (
+      <div className={`still has-img ${className}`} style={{ aspectRatio: ratio }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={label ?? ""} loading={eager ? "eager" : "lazy"} decoding="async" />
+      </div>
+    );
+  }
   return (
     <div className={`still ${className}`} style={{ aspectRatio: ratio }} role="img" aria-label={label ?? "Composição gráfica"}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

@@ -45,3 +45,10 @@ Todo o conteúdo editorial fica em `src/data/`, tipado segundo o modelo de dados
 - **Fontes** auto-hospedadas via Fontsource: Cormorant Garamond, Inter, Source Sans 3 e IBM Plex Mono.
 
 Screenshots em `docs/screenshots/`.
+
+## Imagens
+
+- `public/images/home/` e `public/images/trilhas/`: hero, imagens laterais e capas das trilhas, recortadas das folhas geradas no Gemini.
+- `public/images/filmes/`: cartazes baixados do [TMDB](https://www.themoviedb.org/) na hora da publicação (não ficam no repositório). Precisa do secret `TMDB_API_KEY` no GitHub. Sem a chave, ou quando falta um cartaz, o site mostra a arte em SVG.
+- `scripts/images.mjs` baixa os cartazes e gera `src/data/images.json`, a lista de imagens disponíveis. Roda sozinho antes de `npm run dev` e `npm run build`.
+- O TMDB é gratuito só para uso não comercial; se o site tiver receita, é preciso uma licença comercial.

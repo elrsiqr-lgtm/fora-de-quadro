@@ -24,6 +24,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Reaproveitar cartazes já baixados
+        uses: actions/cache@v4
+        with:
+          path: public/images/filmes
+          key: cartazes-${{ hashFiles('src/data/films.ts') }}
+          restore-keys: cartazes-
+      - name: Baixar cartazes do TMDB
+        run: node scripts/images.mjs
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - run: npm run lint
       - run: npm run build
         env:

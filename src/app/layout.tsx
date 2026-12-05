@@ -58,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </ul>
               </nav>
             </div>
+            <p className="wrap tmdb-credit">Cartazes de filmes: <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
             <p className="wrap footer-quote">Fora de Quadro. <em>Porque o cinema vai além da tela.</em></p>
           </footer>
         </LibraryProvider>

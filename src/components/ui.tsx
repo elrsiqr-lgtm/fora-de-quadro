@@ -4,6 +4,7 @@ import { categoryBySlug, directorNames, hrefOf, nameOf, natureLabel, relationsOf
 import type { EntityRef } from "@/data/types";
 import { Still } from "./Still";
 import { TrailProgress } from "./library";
+import { imageFor } from "@/lib/images";
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
@@ -34,7 +35,7 @@ export function TrailCard({ trail, size = "md" }: { trail: Trail; size?: "md" | 
   return (
     <article className={`trail-card trail-card-${size}`}>
       <Link href={`/trilhas/${trail.slug}`} className="card-link">
-        <Still visual={trail.visual} label={`Capa da trilha ${trail.title}`} ratio={size === "lg" ? "16/10" : "4/3"} />
+        <Still visual={trail.visual} src={imageFor("trilhas", trail.slug)} label={`Capa da trilha ${trail.title}`} ratio={size === "lg" ? "16/10" : "4/3"} />
         <h3>{trail.title}</h3>
       </Link>
       <p className="meta"><span className="accent">{cat.short}</span> · {trail.stages.length} etapas · {trail.hours} h</p>
@@ -48,7 +49,7 @@ export function FilmCard({ film, note }: { film: Film; note?: string }) {
   return (
     <article className="film-card">
       <Link href={`/filmes/${film.slug}`} className="card-link">
-        <Still visual={film.visual} label={`Composição para ${film.title}`} ratio="3/4" />
+        <Still visual={film.visual} src={imageFor("filmes", film.slug)} label={`Cartaz de ${film.title}`} ratio="2/3" />
         <h3>{film.title}</h3>
       </Link>
       <p className="meta mono">{film.year} · {directorNames(film)}</p>

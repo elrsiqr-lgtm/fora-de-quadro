@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Still } from "@/components/Still";
+import { imageFor } from "@/lib/images";
 import { SaveTrailButton, StageCheck, StartTrailLink, TrailProgress } from "@/components/library";
 import { Breadcrumbs, FilmCard, SectionTitle, TrailCard } from "@/components/ui";
 import { ResourceItem } from "@/components/ResourceItem";
@@ -27,7 +28,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ slug: s
   return (
     <article className="trail">
       <header className="trail-hero">
-        <Still visual={t.visual} className="trail-hero-bg" ratio="auto" label={`Capa da trilha ${t.title}`} />
+        <Still visual={t.visual} src={imageFor("trilhas", t.slug)} eager className="trail-hero-bg" ratio="auto" label={`Capa da trilha ${t.title}`} />
         <div className="wrap trail-hero-inner">
           <Breadcrumbs items={[{ href: "/trilhas", label: "Trilhas" }, { href: `/categorias/${cat.slug}`, label: cat.name }, { label: t.title }]} />
           <p className="kicker"><Link href={`/categorias/${cat.slug}`}>{cat.name}</Link></p>
