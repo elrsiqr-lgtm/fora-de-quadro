@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { Still } from "@/components/Still";
 import { NatureBadge, Ornament, SectionTitle, TrailCard } from "@/components/ui";
@@ -38,11 +39,11 @@ export default function Home() {
 
       <section className="wrap section search-band" aria-labelledby="busca-home">
         <h2 id="busca-home">O que você quer descobrir?</h2>
-        <form action="/busca" role="search" className="search-form">
+        <Form action="/busca" role="search" className="search-form">
           <label htmlFor="q-home" className="sr-only">Buscar filmes, pessoas, movimentos, temas e trilhas</label>
           <input id="q-home" name="q" type="search" placeholder="Um filme, um diretor, um movimento, uma ideia…" />
           <button className="btn btn-primary" type="submit">Buscar</button>
-        </form>
+        </Form>
         <p className="muted small">Experimente: <Link href="/busca?q=noir">noir</Link>, <Link href="/busca?q=memória">memória</Link>, <Link href="/busca?q=Kubrick">Kubrick</Link>, <Link href="/busca?q=Weimar">Weimar</Link></p>
       </section>
 
