@@ -74,7 +74,7 @@ export default async function FilmePage({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
       )}
-      <p className="editorial mono small muted">{imageFor("filmes", f.slug) ? "Cartaz: TMDB." : "Arte: composição gráfica do Fora de Quadro."} Dados conferidos pela equipe editorial.</p>
+      <p className="editorial mono small muted">{imageFor("filmes", f.slug) ? "Cartaz: TMDB." : "Cartaz indisponível: composição gráfica do Fora de Quadro."} Dados conferidos pela equipe editorial.</p>
     </article>
   );
 }
