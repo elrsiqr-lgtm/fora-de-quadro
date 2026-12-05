@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import type { User } from "@supabase/supabase-js";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { accountsEnabled, siteUrl, supabase } from "@/lib/supabase";
 
-// Biblioteca pessoal (UserTrail / UserFilm do PRD). Por enquanto fica no
-// localStorage do navegador: sem conta, sem coleta de dados, e o progresso
-// continua lá no próximo acesso pelo mesmo aparelho.
+// Biblioteca pessoal (UserTrail / UserFilm do PRD). Sem conta, fica no
+// localStorage do navegador. Com conta (Supabase), o localStorage vira cache e
+// a cópia de referência fica na tabela `bibliotecas`, sincronizada entre
+// aparelhos. No primeiro login neste navegador, o que já estava salvo aqui é
+// somado à conta.
 
 export type FilmStatus = "quero" | "assistido";
 
@@ -15,12 +19,22 @@ export interface LibraryState {
   resources: string[];
 }
 
+export type SyncStatus = "local" | "carregando" | "sincronizando" | "sincronizado" | "erro";
+
 const EMPTY: LibraryState = { trails: {}, films: {}, resources: [] };
 const KEY = "fdq.biblioteca.v1";
+const OWNER_KEY = "fdq.biblioteca.dono"; // id da conta dona do cache local
+const PENDING_KEY = "fdq.biblioteca.pendente"; // mudanças ainda não enviadas
 
 interface Ctx {
   state: LibraryState;
   ready: boolean;
+  user: User | null;
+  sync: SyncStatus;
+  accounts: boolean;
+  signInWithGoogle(): Promise<string | null>;
+  signInWithEmail(email: string): Promise<string | null>;
+  signOut(): Promise<void>;
   toggleTrail(slug: string): void;
   toggleStage(slug: string, index: number): void;
   setFilmStatus(slug: string, status: FilmStatus | undefined): void;
@@ -30,29 +44,166 @@ interface Ctx {
 
 const LibraryContext = createContext<Ctx | null>(null);
 
+function readLocal(): LibraryState {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return normalize(JSON.parse(raw));
+  } catch {}
+  return EMPTY;
+}
+
+function writeLocal(s: LibraryState) {
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+
+function normalize(x: unknown): LibraryState {
+  const o = (x && typeof x === "object" ? x : {}) as Partial<LibraryState>;
+  return {
+    trails: o.trails && typeof o.trails === "object" ? o.trails : {},
+    films: o.films && typeof o.films === "object" ? o.films : {},
+    resources: Array.isArray(o.resources) ? o.resources : [],
+  };
+}
+
+/** Soma duas bibliotecas sem perder nada: usada ao levar os dados locais para a conta. */
+export function mergeLibraries(a: LibraryState, b: LibraryState): LibraryState {
+  const trails = { ...a.trails };
+  for (const [slug, t] of Object.entries(b.trails)) {
+    const cur = trails[slug];
+    trails[slug] = cur
+      ? { savedAt: cur.savedAt < t.savedAt ? cur.savedAt : t.savedAt, done: [...new Set([...cur.done, ...t.done])].sort((x, y) => x - y) }
+      : t;
+  }
+  const films = { ...a.films };
+  for (const [slug, f] of Object.entries(b.films)) {
+    const cur = films[slug] ?? {};
+    const status = cur.status === "assistido" || f.status === "assistido" ? "assistido" : cur.status ?? f.status;
+    films[slug] = { status, favorite: Boolean(cur.favorite || f.favorite) || undefined };
+  }
+  return { trails, films, resources: [...new Set([...a.resources, ...b.resources])] };
+}
+
+const same = (a: LibraryState, b: LibraryState) => JSON.stringify(a) === JSON.stringify(b);
+
 export function LibraryProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<LibraryState>(EMPTY);
   const [ready, setReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [sync, setSync] = useState<SyncStatus>("local");
+  const userRef = useRef<User | null>(null);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latest = useRef<LibraryState>(EMPTY);
+
+  const push = useCallback(async (s: LibraryState) => {
+    const sb = supabase();
+    const u = userRef.current;
+    if (!sb || !u) return;
+    setSync("sincronizando");
+    const { error } = await sb.from("bibliotecas").upsert({ user_id: u.id, dados: s, atualizado_em: new Date().toISOString() });
+    if (error) { setSync("erro"); return; }
+    if (same(s, latest.current)) { try { localStorage.removeItem(PENDING_KEY); } catch {} }
+    setSync("sincronizado");
+  }, []);
+
+  const flush = useCallback(async () => {
+    if (saveTimer.current) { clearTimeout(saveTimer.current); saveTimer.current = null; }
+    if (userRef.current && localStorage.getItem(PENDING_KEY)) await push(latest.current);
+  }, [push]);
+
+  const apply = useCallback((s: LibraryState) => {
+    latest.current = s;
+    writeLocal(s);
+    setState(s);
+  }, []);
+
+  // Busca a biblioteca da conta e combina com o que está neste navegador.
+  const pull = useCallback(async (u: User, firstLoad: boolean) => {
+    const sb = supabase();
+    if (!sb) return;
+    if (firstLoad) setSync("carregando");
+    const { data, error } = await sb.from("bibliotecas").select("dados").eq("user_id", u.id).maybeSingle();
+    if (userRef.current?.id !== u.id) return;
+    if (error) { setSync("erro"); return; }
+    const remote = data ? normalize(data.dados) : null;
+    const local = readLocal();
+    const owner = localStorage.getItem(OWNER_KEY);
+    const pending = Boolean(localStorage.getItem(PENDING_KEY));
+    let result: LibraryState;
+    if (owner === u.id) result = pending || !remote ? local : remote; // cache desta conta
+    else if (owner) result = remote ?? EMPTY; // cache de outra conta: descarta
+    else result = mergeLibraries(remote ?? EMPTY, local); // dados sem conta: leva para a conta
+    try { localStorage.setItem(OWNER_KEY, u.id); } catch {}
+    apply(result);
+    if (!remote || !same(result, remote)) {
+      try { localStorage.setItem(PENDING_KEY, "1"); } catch {}
+      await push(result);
+    } else setSync("sincronizado");
+  }, [apply, push]);
+
+  const clearLocal = useCallback(() => {
+    try { [KEY, OWNER_KEY, PENDING_KEY].forEach((k) => localStorage.removeItem(k)); } catch {}
+    apply(EMPTY);
+  }, [apply]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setState({ ...EMPTY, ...JSON.parse(raw) });
-    } catch {}
+    const local = readLocal();
+    latest.current = local;
+    setState(local);
     setReady(true);
-  }, []);
+    const sb = supabase();
+    if (!sb) return;
+    const onUser = (u: User | null) => {
+      const prev = userRef.current;
+      userRef.current = u;
+      setUser(u);
+      if (u && prev?.id !== u.id) void pull(u, true);
+      if (!u && prev) { clearLocal(); setSync("local"); }
+      if (!u && !prev && localStorage.getItem(OWNER_KEY)) clearLocal(); // sessão expirou fora daqui
+    };
+    // Os callbacks do Supabase não podem aguardar outras chamadas dele: adia.
+    const { data: sub } = sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => onUser(session?.user ?? null), 0); });
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && userRef.current && !localStorage.getItem(PENDING_KEY)) void pull(userRef.current, false);
+      if (document.visibilityState === "hidden") void flush();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { sub.subscription.unsubscribe(); document.removeEventListener("visibilitychange", onVisible); };
+  }, [pull, clearLocal, flush]);
 
   const update = useCallback((fn: (s: LibraryState) => LibraryState) => {
-    setState((prev) => {
-      const next = fn(prev);
-      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
-      return next;
-    });
-  }, []);
+    const next = fn(latest.current);
+    apply(next);
+    if (!userRef.current) return;
+    try { localStorage.setItem(PENDING_KEY, "1"); } catch {}
+    setSync("sincronizando");
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => { saveTimer.current = null; void push(latest.current); }, 800);
+  }, [apply, push]);
 
   const value = useMemo<Ctx>(() => ({
     state,
     ready,
+    user,
+    sync,
+    accounts: accountsEnabled,
+    signInWithGoogle: async () => {
+      const sb = supabase();
+      if (!sb) return "Contas indisponíveis.";
+      const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: siteUrl("/biblioteca/") } });
+      return error ? error.message : null;
+    },
+    signInWithEmail: async (email) => {
+      const sb = supabase();
+      if (!sb) return "Contas indisponíveis.";
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: siteUrl("/biblioteca/") } });
+      return error ? error.message : null;
+    },
+    signOut: async () => {
+      const sb = supabase();
+      if (!sb) return;
+      await flush();
+      await sb.auth.signOut({ scope: "local" });
+    },
     toggleTrail: (slug) => update((s) => {
       const trails = { ...s.trails };
       if (trails[slug]) delete trails[slug];
@@ -67,7 +218,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     setFilmStatus: (slug, status) => update((s) => ({ ...s, films: { ...s.films, [slug]: { ...s.films[slug], status } } })),
     toggleFavorite: (slug) => update((s) => ({ ...s, films: { ...s.films, [slug]: { ...s.films[slug], favorite: !s.films[slug]?.favorite } } })),
     toggleResource: (slug) => update((s) => ({ ...s, resources: s.resources.includes(slug) ? s.resources.filter((r) => r !== slug) : [...s.resources, slug] })),
-  }), [state, ready, update]);
+  }), [state, ready, user, sync, update, flush]);
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
 }

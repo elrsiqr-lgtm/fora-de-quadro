@@ -32,6 +32,10 @@ Configuração única no GitHub: **Settings → Pages → Build and deployment �
 | Busca agrupada por tipo | `/busca?q=` |
 | Minha biblioteca (trilhas salvas, progresso, quero assistir, assistidos, favoritos, referências) | `/biblioteca` |
 
+## Contas (Supabase)
+
+Login com Google ou link por e-mail sincroniza a biblioteca entre aparelhos. Passo a passo e funcionamento em [docs/contas-supabase.md](docs/contas-supabase.md). Sem os secrets `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`, o site publica sem login.
+
 ## Conteúdo
 
 Todo o conteúdo editorial fica em `src/data/`, tipado segundo o modelo de dados do PRD (Category, Trail, Stage, Film, Person, Concept, Resource, Relation). São 8 trilhas nas 6 categorias, 34 fichas de filmes, 26 pessoas, 16 conceitos, 33 referências e 49 relações. A mesma ficha de filme é reutilizada em várias trilhas (ex.: Caligari, M e Hiroshima, Meu Amor aparecem em duas). Cada etapa pode ter um campo `next`, a ponte editorial para a etapa seguinte. Cada relação tem justificativa curta e a marca de natureza: fato, leitura curatorial ou sugestão.

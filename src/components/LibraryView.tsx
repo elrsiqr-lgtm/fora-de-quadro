@@ -23,7 +23,7 @@ export function LibraryView() {
       <div className="empty-lib paper">
         <p className="kicker">Biblioteca vazia</p>
         <h2>Comece por uma trilha.</h2>
-        <p>Salve trilhas, marque filmes como assistidos e favorite referências. Tudo fica guardado neste navegador para você retomar depois, sem precisar de cadastro.</p>
+        <p>Salve trilhas, marque filmes como assistidos e favorite referências. Tudo fica guardado para você retomar depois, neste navegador ou na sua conta.</p>
         <Link href="/trilhas" className="btn btn-primary">Ver trilhas →</Link>
       </div>
     );

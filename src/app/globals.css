@@ -342,6 +342,37 @@ button, input, select { font: inherit; color: inherit; }
 .prose h2 { margin-top: 40px; }
 .principles.light li { color: #d6cfc0; }
 
+/* ---------- Conta ---------- */
+.avatar { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--terracota); color: var(--papel); font: 600 0.78rem/1 var(--ui); }
+.sync-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--ui); font-size: 0.85rem; color: var(--muted); margin-top: 18px; }
+.sync-note a { color: var(--papel); }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.sync-note.is-sincronizado .sync-dot { background: var(--ocre); }
+.sync-note.is-sincronizando .sync-dot, .sync-note.is-carregando .sync-dot { background: var(--ocre); animation: pulse 1.2s ease-in-out infinite; }
+.sync-note.is-erro .sync-dot { background: var(--terracota); }
+@keyframes pulse { 50% { opacity: 0.3; } }
+.account-page { display: grid; place-items: start center; }
+.wrap.account-page { padding-top: 48px; }
+.account-card > .small:last-child { margin-top: 18px; margin-bottom: 0; }
+.account-card { max-width: 520px; width: 100%; }
+.account-card h2 { font-size: 2.1rem; }
+.account-card p { line-height: 1.55; }
+.btn-google { width: 100%; justify-content: center; background: #fff; color: #1f1f1f; border-color: rgba(23, 24, 23, 0.25); padding: 12px 20px; margin-top: 8px; }
+.btn-google:hover { border-color: var(--carvao); color: #1f1f1f; }
+.btn-outline-dark { background: transparent; color: var(--carvao); border-color: rgba(23, 24, 23, 0.4); }
+.btn-outline-dark:hover { border-color: var(--carvao); color: var(--carvao); }
+.account-or { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; font-family: var(--ui); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6d675c; }
+.account-or::before, .account-or::after { content: ""; flex: 1; height: 1px; background: rgba(23, 24, 23, 0.18); }
+.account-form { display: flex; flex-direction: column; gap: 10px; }
+.account-form input { padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(23, 24, 23, 0.3); background: #f4efe4; color: var(--carvao); font-family: var(--ui); }
+.account-form input:focus { outline: none; border-color: var(--terracota-escura); }
+.account-form .btn { justify-content: center; }
+.account-sent { border-left: 2px solid var(--terracota); padding: 4px 0 4px 16px; }
+.account-sent .link-muted { color: var(--terracota-escura); }
+.account-error { color: var(--terracota-escura); font-family: var(--ui); font-size: 0.9rem; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
+.muted-dark { color: #5f5a50; }
+
 /* ---------- Rodapé ---------- */
 .site-footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 56px 0 30px; background: #121312; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }

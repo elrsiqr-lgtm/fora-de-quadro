@@ -17,7 +17,7 @@ const nav = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { state } = useLibrary();
+  const { state, user, accounts } = useLibrary();
   const saved = Object.keys(state.trails).length;
   useEffect(() => setOpen(false), [pathname]);
 
@@ -47,6 +47,13 @@ export function Header() {
             <BookmarkIcon />
             {saved > 0 && <span className="count" aria-hidden="true">{saved}</span>}
           </Link>
+          {accounts && (
+            <Link href="/entrar" className={`icon-btn ${user ? "is-on" : ""}`} aria-label={user ? `Sua conta (${user.email})` : "Entrar"} title={user ? user.email : "Entrar"}>
+              {user ? <span className="avatar" aria-hidden="true">{(user.email ?? "?")[0].toUpperCase()}</span> : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+              )}
+            </Link>
+          )}
           <button type="button" className="icon-btn menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
             <span className="sr-only">Menu</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">{open ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 7h18M3 12h18M3 17h18" />}</svg>
