@@ -7,11 +7,15 @@ Plataforma de curadoria e exploração cinematográfica: trilhas editoriais, fic
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # gera o site estático (82 páginas)
+npm run build    # gera o site estático em out/
 npm run lint     # checagem de tipos
 ```
 
-Publicação: importe o repositório na Vercel. Não há variáveis de ambiente obrigatórias (opcional: `NEXT_PUBLIC_SITE_URL` para os metadados).
+## Publicação (GitHub Pages)
+
+Cada push na `main` dispara `.github/workflows/pages.yml`, que exporta o site estático com o caminho base `/fora-de-quadro` e publica em https://elrsiqr-lgtm.github.io/fora-de-quadro/.
+
+Configuração única no GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. No plano gratuito, o Pages exige repositório público.
 
 ## O que existe
 
