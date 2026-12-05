@@ -47,12 +47,12 @@ export default async function EtapaPage({ params }: { params: Promise<{ slug: st
 
           <section aria-labelledby="obra">
             <h2 id="obra" className="h-small">{s.films.length > 1 ? "As obras" : "A obra"}</h2>
-            <div className="stage-films">
+            <div className={s.films.length > 1 ? "stage-films multi" : "stage-films"}>
               {s.films.map((f) => <FilmCard key={f} film={filmBySlug[f]} />)}
               <div className="why">
-                <p className="kicker">Por que este filme</p>
+                <p className="kicker">{s.films.length > 1 ? "Por que estes filmes" : "Por que este filme"}</p>
                 <p>{s.why}</p>
-                <p className="small"><Link className="link-accent" href={`/filmes/${s.films[0]}`}>Abrir ficha completa →</Link></p>
+                <p className="small">{s.films.map((f) => <Link key={f} className="link-accent" style={{ display: "block" }} href={`/filmes/${f}`}>{s.films.length > 1 ? `Ficha de ${filmBySlug[f].title} →` : "Abrir ficha completa →"}</Link>)}</p>
               </div>
             </div>
           </section>
@@ -82,6 +82,13 @@ export default async function EtapaPage({ params }: { params: Promise<{ slug: st
           </div>
         </aside>
       </div>
+
+      {s.next && (
+        <section className="stage-bridge" aria-labelledby="proximo">
+          <p id="proximo" className="kicker">Próximo passo</p>
+          <p>{s.next}</p>
+        </section>
+      )}
 
       <nav className="stage-nav" aria-label="Navegação entre etapas">
         {i > 0 ? <Link href={`/trilhas/${t.slug}/etapas/${i}`} className="stage-nav-prev"><span className="mono small muted">← Etapa {i}</span><span>{t.stages[i - 1].title}</span></Link> : <span />}

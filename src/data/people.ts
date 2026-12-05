@@ -22,6 +22,11 @@ export const people: Person[] = [
   { slug: "christopher-nolan", name: "Christopher Nolan", role: "Direção, roteiro", born: "1970", country: "Reino Unido / Estados Unidos", bio: "Constrói filmes como quebra-cabeças sobre tempo e percepção, de Amnésia a Oppenheimer." },
   { slug: "john-frankenheimer", name: "John Frankenheimer", role: "Direção", born: "1930–2002", country: "Estados Unidos", bio: "Veio da televisão ao vivo e fez thrillers políticos tensos nos anos 1960, como Sob o Domínio do Mal." },
   { slug: "don-siegel", name: "Don Siegel", role: "Direção", born: "1912–1991", country: "Estados Unidos", bio: "Mestre do cinema de gênero econômico, de Vampiros de Almas a Perseguidor Implacável." },
+  { slug: "todd-haynes", name: "Todd Haynes", role: "Direção, roteiro", born: "1961", country: "Estados Unidos", bio: "Revisita gêneros e épocas do cinema americano, do melodrama de Douglas Sirk em Longe do Paraíso ao romance contido de Carol, para mostrar o que eles não podiam dizer em voz alta." },
+  { slug: "alain-resnais", name: "Alain Resnais", role: "Direção, montagem", born: "1922–2014", country: "França", bio: "Montador e documentarista (Noite e Neblina) antes da ficção. Fez da memória e do tempo seu assunto, de Hiroshima, Meu Amor a O Ano Passado em Marienbad. Montou La Pointe Courte, de Agnès Varda." },
+  { slug: "quentin-tarantino", name: "Quentin Tarantino", role: "Direção, roteiro", born: "1963", country: "Estados Unidos", bio: "Cinéfilo formado em locadora, monta seus filmes com pedaços de gêneros populares, diálogos longos e cronologias embaralhadas, de Cães de Aluguel a Era uma Vez em… Hollywood." },
+  { slug: "robert-wise", name: "Robert Wise", role: "Direção, montagem", born: "1914–2005", country: "Estados Unidos", bio: "Montador de Cidadão Kane, dirigiu de tudo com a mesma precisão: ficção científica, noir, terror e os musicais Amor, Sublime Amor e A Noviça Rebelde." },
+  { slug: "sidney-lumet", name: "Sidney Lumet", role: "Direção", born: "1924–2011", country: "Estados Unidos", bio: "Vindo da televisão ao vivo, filmou dramas de tensão moral em espaços fechados, de 12 Homens e uma Sentença a Rede de Intrigas." },
 ];
 
 export const personBySlug = Object.fromEntries(people.map((p) => [p.slug, p]));
